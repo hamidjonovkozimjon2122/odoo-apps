@@ -1,7 +1,7 @@
 {
     "name": "Telegram Business Notifications",
-    "version": "19.0.1.0.0",
-    "summary": "Instant Telegram alerts for new sale orders and CRM leads",
+    "version": "19.0.1.1.0",
+    "summary": "Instant Telegram alerts for sale orders, CRM leads and low stock",
     "description": """
 Telegram Business Notifications
 ===============================
@@ -23,9 +23,11 @@ Features
     "website": "https://erp.kitobxazina.uz",
     "category": "Productivity",
     "license": "LGPL-3",
-    "depends": ["sale", "crm"],
+    "depends": ["sale", "crm", "stock"],
     "data": [
+        "data/ir_cron.xml",
         "views/res_config_settings_views.xml",
+        "views/product_views.xml",
     ],
     "images": ["static/description/banner.png"],
     "installable": True,

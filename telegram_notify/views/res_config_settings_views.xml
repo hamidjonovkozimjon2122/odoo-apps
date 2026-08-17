@@ -43,6 +43,18 @@
                         <setting string="New CRM Lead / Opportunity">
                             <field name="tg_on_crm_lead"/>
                         </setting>
+                        <setting string="Low stock"
+                                 help="Alert when a product drops to or below its minimum quantity (set per product)">
+                            <field name="tg_on_low_stock"/>
+                        </setting>
+                    </block>
+                    <block title="Low stock" name="tg_low_stock_block"
+                           invisible="not tg_on_low_stock">
+                        <setting string="Low-stock Chat ID"
+                                 help="Optional. Send low-stock alerts to this chat/group instead of the default one">
+                            <field name="tg_low_stock_chat_id"
+                                   placeholder="-1001234567890"/>
+                        </setting>
                     </block>
                     <block title="Message templates" name="tg_tmpl_block">
                         <setting string="Sale Order template"
@@ -52,6 +64,10 @@
                         <setting string="CRM Lead template"
                                  help="Placeholders: {name} {contact} {phone} {email} {revenue} {currency} {link}">
                             <field name="tg_tmpl_crm"/>
+                        </setting>
+                        <setting string="Low-stock template"
+                                 help="Placeholders: {product} {code} {qty} {uom} {min} {category} {price} {link}">
+                            <field name="tg_tmpl_low_stock"/>
                         </setting>
                     </block>
                 </app>

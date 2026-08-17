@@ -29,11 +29,18 @@ class ResConfigSettings(models.TransientModel):
         string="Notify on new CRM Lead/Opportunity",
         config_parameter="telegram_notify.on_crm_lead",
     )
-    # Text fields cannot use config_parameter (res.config.settings only allows
-    # boolean/integer/float/char/selection/many2one/datetime there), so we
-    # persist these templates manually in get_values / set_values.
+    tg_on_low_stock = fields.Boolean(
+        string="Notify on low stock",
+        config_parameter="telegram_notify.on_low_stock",
+    )
+    tg_low_stock_chat_id = fields.Char(
+        string="Low-stock Chat ID (optional)",
+        config_parameter="telegram_notify.low_stock_chat_id",
+    )
+    # Text fields cannot use config_parameter, so we persist them by hand.
     tg_tmpl_sale = fields.Text(string="Sale Order message template")
     tg_tmpl_crm = fields.Text(string="CRM Lead message template")
+    tg_tmpl_low_stock = fields.Text(string="Low-stock message template")
 
     def get_values(self):
         res = super().get_values()
@@ -41,6 +48,7 @@ class ResConfigSettings(models.TransientModel):
         res.update(
             tg_tmpl_sale=icp.get_param("telegram_notify.tmpl_sale", ""),
             tg_tmpl_crm=icp.get_param("telegram_notify.tmpl_crm", ""),
+            tg_tmpl_low_stock=icp.get_param("telegram_notify.tmpl_low_stock", ""),
         )
         return res
 
@@ -49,6 +57,9 @@ class ResConfigSettings(models.TransientModel):
         icp = self.env["ir.config_parameter"].sudo()
         icp.set_param("telegram_notify.tmpl_sale", self.tg_tmpl_sale or "")
         icp.set_param("telegram_notify.tmpl_crm", self.tg_tmpl_crm or "")
+        icp.set_param(
+            "telegram_notify.tmpl_low_stock", self.tg_tmpl_low_stock or ""
+        )
 
     def action_tg_test(self):
         self.ensure_one()

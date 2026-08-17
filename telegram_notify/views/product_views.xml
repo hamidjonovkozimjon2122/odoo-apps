@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_tg_low_stock" model="ir.ui.view">
+        <field name="name">product.template.form.tg.low.stock</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Telegram Alert" name="tg_low_stock_page">
+                    <group>
+                        <group string="Low-stock Telegram alert">
+                            <field name="tg_low_stock_alert"/>
+                            <field name="tg_min_qty"
+                                   invisible="not tg_low_stock_alert"/>
+                            <field name="tg_low_stock_notified" invisible="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
